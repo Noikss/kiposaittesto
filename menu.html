@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Меню - Зерно и Тесто</title>
+<meta name="description" content="Меню кофейни «Зерно и Тесто»: кофе свежей обжарки и выпечка. Добавляйте в корзину и заказывайте.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand">
+      <span class="mark"><img src="icons/bean.svg" alt=""></span>
+      <span class="full">Зерно&nbsp;и&nbsp;Тесто</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Главная</a>
+      <a href="menu.html" class="active">Меню</a>
+      <a href="index.html#craft">О нас</a>
+      <a href="index.html#visit">Где найти</a>
+    </nav>
+
+    <div class="nav-actions">
+      <span class="greet"></span>
+      <button class="btn btn-ghost auth-btn">
+        <span class="label">Войти</span>
+      </button>
+      <button class="btn btn-primary cart-btn" onclick="openCart()" aria-label="Открыть корзину">
+        <img class="cico" src="icons/shopping-bag.svg" alt=""> <span class="label-full">Корзина</span>
+        <span class="cart-count">0</span>
+      </button>
+      <button class="burger" onclick="toggleNav()" aria-label="Меню"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ЗАГОЛОВОК МЕНЮ -->
+<section class="section" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Меню</span>
+      <h2>Выбирайте и добавляйте <span class="serif-accent">в корзину</span></h2>
+      <p>Цены за порцию. Выпечку подогреваем по желанию – скажите бариста при выдаче.</p>
+    </div>
+
+    <div class="filters">
+      <button class="chip active" onclick="applyFilter('all', this)">Всё</button>
+      <button class="chip" onclick="applyFilter('coffee', this)">Кофе</button>
+      <button class="chip" onclick="applyFilter('bake', this)">Выпечка</button>
+    </div>
+  </div>
+</section>
+
+<!-- СЕТКА ТОВАРОВ -->
+<section class="section" style="padding-top:1.5rem">
+  <div class="wrap">
+    <div class="grid-cards" id="menu-grid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand"><span class="mark"><img src="icons/bean.svg" alt=""></span><span class="full">Зерно и Тесто</span></a>
+        <p>Кофе свежей обжарки и выпечка с рассвета. Маленькая кофейня на углу.</p>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="index.html#craft">О нас</a></li>
+            <li><a href="index.html#visit">Где найти</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <ul>
+            <li><a href="#">ул. Пекарная, 14</a></li>
+            <li><a href="#">+7 900 000-00-00</a></li>
+            <li><a href="#">@zerno.i.testo</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- КОРЗИНА -->
+<div class="overlay" onclick="closeCart()"></div>
+<aside class="cart" aria-label="Корзина">
+  <div class="cart-header">
+    <h3>Ваш заказ</h3>
+    <button class="icon-btn" onclick="closeCart()" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="cart-items"></div>
+  <div class="cart-foot hide">
+    <div class="totals"><span>Товары</span><span class="cart-subtotal">0 ₽</span></div>
+    <div class="totals"><span>Доставка</span><span class="cart-delivery">–</span></div>
+    <div class="grand"><span class="lbl">Итого</span><span class="val cart-grand">0 ₽</span></div>
+    <button class="btn btn-primary btn-block btn-lg" onclick="checkout()">Оформить заказ</button>
+    <p class="note cart-note"></p>
+  </div>
+</aside>
+
+<!-- МОДАЛКА ВХОДА / РЕГИСТРАЦИИ -->
+<div class="modal-overlay" onclick="if(event.target===this)closeAuth()">
+  <div class="modal" role="dialog" aria-modal="true">
+
+    <div id="auth-forms">
+      <div class="modal-top">
+        <div><h3 id="auth-title">С возвращением</h3></div>
+        <button class="icon-btn" onclick="closeAuth()" aria-label="Закрыть">✕</button>
+      </div>
+      <p class="sub" id="auth-sub">Войдите, чтобы оформлять заказы и собирать любимое.</p>
+
+      <div class="tabs">
+        <button data-tab="login" class="active" onclick="switchTab('login')">Вход</button>
+        <button data-tab="register" onclick="switchTab('register')">Регистрация</button>
+      </div>
+
+      <div id="form-login">
+        <div class="field">
+          <label for="login-email">Почта</label>
+          <input id="login-email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="login-pass">Пароль</label>
+          <input id="login-pass" type="password" placeholder="••••••" autocomplete="current-password">
+        </div>
+        <p class="form-err" id="login-err"></p>
+        <button class="btn btn-primary btn-block btn-lg" onclick="submitLogin()">Войти</button>
+      </div>
+
+      <div id="form-register" class="hide">
+        <div class="field">
+          <label for="reg-name">Имя</label>
+          <input id="reg-name" type="text" placeholder="Как к вам обращаться">
+        </div>
+        <div class="field">
+          <label for="reg-email">Почта</label>
+          <input id="reg-email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="reg-pass">Пароль</label>
+          <input id="reg-pass" type="password" placeholder="минимум 4 символа" autocomplete="new-password">
+        </div>
+        <p class="form-err" id="reg-err"></p>
+        <button class="btn btn-primary btn-block btn-lg" onclick="submitRegister()">Создать аккаунт</button>
+      </div>
+    </div>
+
+    <div id="auth-success" class="success hide">
+      <div class="seal">✓</div>
+      <h3>Заказ принят!</h3>
+      <p>Уже начали готовить. Самовывоз – через ~10 минут.</p>
+      <div class="order-id">№ –</div>
+      <p style="margin-bottom:1.4rem;">Сумма: <b class="order-sum" style="color:var(--cream)"></b></p>
+      <button class="btn btn-primary btn-block btn-lg" onclick="closeAuth()">Отлично</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // показываем всё меню
+  renderProducts('#menu-grid', PRODUCTS);
+</script>
+</body>
+</html>

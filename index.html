@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Зерно и Тесто - кофе свежей обжарки и выпечка</title>
+<meta name="description" content="Кофейня и пекарня «Зерно и Тесто». Кофе свежей обжарки, выпечка с рассвета. Закажите онлайн.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand">
+      <span class="mark"><img src="icons/bean.svg" alt=""></span>
+      <span class="full">Зерно&nbsp;и&nbsp;Тесто</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Главная</a>
+      <a href="menu.html">Меню</a>
+      <a href="index.html#craft">О нас</a>
+      <a href="index.html#visit">Где найти</a>
+    </nav>
+
+    <div class="nav-actions">
+      <span class="greet"></span>
+      <button class="btn btn-ghost auth-btn">
+        <span class="label">Войти</span>
+      </button>
+      <button class="btn btn-primary cart-btn" onclick="openCart()" aria-label="Открыть корзину">
+        <img class="cico" src="icons/shopping-bag.svg" alt=""> <span class="label-full">Корзина</span>
+        <span class="cart-count">0</span>
+      </button>
+      <button class="burger" onclick="toggleNav()" aria-label="Меню"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slides" aria-hidden="true">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1752756992329-961db6366376?q=70&w=2000&auto=format&fit=crop')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1517640033243-dc06bb716df5?q=70&w=2000&auto=format&fit=crop')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1623334044303-241021148842?q=70&w=2000&auto=format&fit=crop')"></div>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Кофейня · пекарня · с 2019</span>
+      <h1>Кофе свежей обжарки <em>и</em> выпечка с&nbsp;рассвета.</h1>
+      <p class="lead">Маленькая кофейня на углу, где зерно мелют под ваш заказ, а круассаны достают из печи каждые два часа.</p>
+      <div class="hero-cta">
+        <a href="menu.html" class="btn btn-primary btn-lg">Посмотреть меню</a>
+        <button class="btn btn-ghost btn-lg auth-btn"><span class="label">Войти</span></button>
+      </div>
+      <div class="hero-meta">
+        <div class="item"><div class="num">14</div><div class="lbl">видов кофе и выпечки</div></div>
+        <div class="item"><div class="num">07:30</div><div class="lbl">открываемся каждый день</div></div>
+        <div class="item"><div class="num">~5&nbsp;мин</div><div class="lbl">средняя готовность</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-ctrl">
+    <div class="hero-dots">
+      <button class="dot active" onclick="goSlide(0)" aria-label="Слайд 1"></button>
+      <button class="dot" onclick="goSlide(1)" aria-label="Слайд 2"></button>
+      <button class="dot" onclick="goSlide(2)" aria-label="Слайд 3"></button>
+    </div>
+    <button class="hero-arrow" onclick="prevSlide()" aria-label="Назад"><img src="icons/chevron-left.svg" alt=""></button>
+    <button class="hero-arrow" onclick="nextSlide()" aria-label="Вперёд"><img src="icons/chevron-right.svg" alt=""></button>
+  </div>
+</section>
+
+<!-- КРАФТ / О НАС -->
+<section class="section craft" id="craft">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Как мы работаем</span>
+      <h2>Три вещи, на которых стоит <span class="serif-accent">всё</span></h2>
+      <p>Без лишнего. Хорошее зерно, честное тесто и время, которое мы не торопим.</p>
+    </div>
+    <div class="craft-grid">
+      <div class="craft-card">
+        <img class="ic" src="icons/flame.svg" alt="">
+        <h3>Своя обжарка</h3>
+        <p>Жарим небольшими партиями раз в неделю и ставим дату на каждом пакете – чтобы вы пили кофе на пике вкуса.</p>
+      </div>
+      <div class="craft-card">
+        <img class="ic" src="icons/wheat.svg" alt="">
+        <h3>Тесто на закваске</h3>
+        <p>Долгая холодная расстойка от 18 часов. Поэтому корочка хрустит, а мякиш остаётся мягким до вечера.</p>
+      </div>
+      <div class="craft-card">
+        <img class="ic" src="icons/timer.svg" alt="">
+        <h3>Готовим при вас</h3>
+        <p>Эспрессо – после заказа, выпечку подогреваем. Ничего, что лежало под лампой полдня.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ИЗБРАННОЕ -->
+<section class="section" id="featured">
+  <div class="wrap">
+    <div class="products-head">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="eyebrow">Любимое у гостей</span>
+        <h2>Берут чаще всего</h2>
+      </div>
+      <a href="menu.html" class="btn btn-ghost">Всё меню →</a>
+    </div>
+    <div class="grid-cards" id="featured-grid"></div>
+  </div>
+</section>
+
+<!-- ПОСЕТИТЬ -->
+<section class="section visit" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <span class="eyebrow">Часы работы</span>
+      <h2 style="font-family:var(--display);font-size:clamp(2rem,4.4vw,3.2rem);letter-spacing:-.02em;margin:.8rem 0 1.4rem;">Заходите на чашку</h2>
+      <ul class="hours">
+        <li><span>Понедельник – Пятница</span><span>07:30 – 21:00</span></li>
+        <li><span>Суббота</span><span>08:30 – 22:00</span></li>
+        <li><span>Воскресенье</span><span>09:00 – 20:00</span></li>
+      </ul>
+    </div>
+    <div class="visit-card">
+      <h3>Наш адрес</h3>
+      <p class="addr">ул. Пекарная, 14 · первый этаж, вход с угла</p>
+      <p style="color:var(--muted);margin-bottom:1.4rem;">Самовывоз готов через ~10 минут после оформления. Доставка по городу – бесплатно от 1500&nbsp;₽.</p>
+      <a href="menu.html" class="btn btn-primary btn-block">Заказать онлайн</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand"><span class="mark"><img src="icons/bean.svg" alt=""></span><span class="full">Зерно и Тесто</span></a>
+        <p>Кофе свежей обжарки и выпечка с рассвета. Маленькая кофейня на углу.</p>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Меню</h4>
+          <ul>
+            <li><a href="menu.html">Кофе</a></li>
+            <li><a href="menu.html">Выпечка</a></li>
+            <li><a href="menu.html">Всё меню</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <ul>
+            <li><a href="#">ул. Пекарная, 14</a></li>
+            <li><a href="#">+7 900 000-00-00</a></li>
+            <li><a href="#">@zerno.i.testo</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- КОРЗИНА -->
+<div class="overlay" onclick="closeCart()"></div>
+<aside class="cart" aria-label="Корзина">
+  <div class="cart-header">
+    <h3>Ваш заказ</h3>
+    <button class="icon-btn" onclick="closeCart()" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="cart-items"></div>
+  <div class="cart-foot hide">
+    <div class="totals"><span>Товары</span><span class="cart-subtotal">0 ₽</span></div>
+    <div class="totals"><span>Доставка</span><span class="cart-delivery">–</span></div>
+    <div class="grand"><span class="lbl">Итого</span><span class="val cart-grand">0 ₽</span></div>
+    <button class="btn btn-primary btn-block btn-lg" onclick="checkout()">Оформить заказ</button>
+    <p class="note cart-note"></p>
+  </div>
+</aside>
+
+<!-- МОДАЛКА ВХОДА / РЕГИСТРАЦИИ -->
+<div class="modal-overlay" onclick="if(event.target===this)closeAuth()">
+  <div class="modal" role="dialog" aria-modal="true">
+
+    <div id="auth-forms">
+      <div class="modal-top">
+        <div>
+          <h3 id="auth-title">С возвращением</h3>
+        </div>
+        <button class="icon-btn" onclick="closeAuth()" aria-label="Закрыть">✕</button>
+      </div>
+      <p class="sub" id="auth-sub">Войдите, чтобы оформлять заказы и собирать любимое.</p>
+
+      <div class="tabs">
+        <button data-tab="login" class="active" onclick="switchTab('login')">Вход</button>
+        <button data-tab="register" onclick="switchTab('register')">Регистрация</button>
+      </div>
+
+      <!-- ВХОД -->
+      <div id="form-login">
+        <div class="field">
+          <label for="login-email">Почта</label>
+          <input id="login-email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="login-pass">Пароль</label>
+          <input id="login-pass" type="password" placeholder="••••••" autocomplete="current-password">
+        </div>
+        <p class="form-err" id="login-err"></p>
+        <button class="btn btn-primary btn-block btn-lg" onclick="submitLogin()">Войти</button>
+      </div>
+
+      <!-- РЕГИСТРАЦИЯ -->
+      <div id="form-register" class="hide">
+        <div class="field">
+          <label for="reg-name">Имя</label>
+          <input id="reg-name" type="text" placeholder="Как к вам обращаться">
+        </div>
+        <div class="field">
+          <label for="reg-email">Почта</label>
+          <input id="reg-email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="reg-pass">Пароль</label>
+          <input id="reg-pass" type="password" placeholder="минимум 4 символа" autocomplete="new-password">
+        </div>
+        <p class="form-err" id="reg-err"></p>
+        <button class="btn btn-primary btn-block btn-lg" onclick="submitRegister()">Создать аккаунт</button>
+      </div>
+    </div>
+
+    <!-- УСПЕХ ЗАКАЗА -->
+    <div id="auth-success" class="success hide">
+      <div class="seal">✓</div>
+      <h3>Заказ принят!</h3>
+      <p>Уже начали готовить. Самовывоз – через ~10 минут.</p>
+      <div class="order-id">№ –</div>
+      <p style="margin-bottom:1.4rem;">Сумма: <b class="order-sum" style="color:var(--cream)"></b></p>
+      <button class="btn btn-primary btn-block btn-lg" onclick="closeAuth()">Отлично</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // на главной показываем избранное (немного кофе + выпечки)
+  renderProducts('#featured-grid', PRODUCTS.filter(p => ['cap','raf','crs','cin','chz','cb'].includes(p.id)));
+</script>
+</body>
+</html>
